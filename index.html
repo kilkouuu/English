@@ -2,107 +2,215 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Easy English</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#4f46e5">
+    <title>Easy Languages</title>
     <style>
-        * { box-sizing: border-box; }
-        body { font-family: sans-serif; max-width: 500px; margin: auto; padding: 16px; background: #f0f2f5; }
+        :root {
+            --bg: #f4f5fb;
+            --bg-grad: radial-gradient(1200px 500px at 50% -150px, rgba(99,102,241,.22), transparent 70%);
+            --card: #ffffff;
+            --text: #1b1d2a;
+            --muted: #8a8fa6;
+            --line: #ececf4;
+            --soft: #f1f2f9;
+            --accent: #4f46e5;
+            --accent-2: #7c3aed;
+            --accent-soft: #eceafd;
+            --ok: #16a34a;  --ok-soft: #dcfce7;
+            --bad: #dc2626; --bad-soft: #fee2e2;
+            --warn: #d97706; --warn-soft: #fef3c7;
+            --shadow: 0 1px 2px rgba(20,20,60,.04), 0 8px 24px rgba(20,20,60,.07);
+            --radius: 20px;
+        }
+        body.es {
+            --bg-grad: radial-gradient(1200px 500px at 50% -150px, rgba(244,81,30,.22), transparent 70%);
+            --accent: #e8452c;
+            --accent-2: #f59e0b;
+            --accent-soft: #fde9e4;
+            --bg: #fbf6f2;
+            --soft: #f8f0ea;
+            --line: #f1e5dc;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0f1020; --card: #181a2e; --text: #ecedf7; --muted: #8b8fae;
+                --line: #25283f; --soft: #20233a; --accent-soft: #2a2755;
+                --ok-soft: #12351f; --bad-soft: #3a1717; --warn-soft: #3a2c0f;
+                --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+            }
+            body.es { --bg: #1a1210; --soft: #2a1d19; --line: #3a2a24; --accent-soft: #3d1f18; }
+            body.es { --card: #241815; }
+        }
 
-        /* Переключатель языка */
-        #lang-switcher { display: flex; justify-content: flex-end; margin-bottom: 10px; gap: 6px; }
-        .lang-btn { cursor: pointer; padding: 5px 14px; border: 2px solid #ddd; border-radius: 20px; font-size: 13px; font-weight: bold; background: white; color: #888; transition: all 0.2s; }
-        .lang-btn.active { border-color: #007bff; color: #007bff; background: #e8f0fe; }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        html { background: var(--bg); }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, system-ui, sans-serif;
+            max-width: 520px; margin: 0 auto; padding: 14px 14px 110px;
+            color: var(--text); background: var(--bg-grad) no-repeat top, var(--bg);
+            min-height: 100vh;
+            transition: background .4s;
+        }
+        button { font-family: inherit; }
+        .hidden { display: none !important; }
 
-        /* Синхронизация */
-        #sync-status { text-align: center; font-size: 11px; margin-bottom: 10px; padding: 5px 10px; border-radius: 20px; }
-        #sync-status.ok   { background: #d4edda; color: #155724; }
-        #sync-status.err  { background: #f8d7da; color: #721c24; }
-        #sync-status.sync { background: #fff3cd; color: #856404; }
+        /* ---------- Шапка ---------- */
+        .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 4px 0 12px; }
+        .brand { font-size: 20px; font-weight: 800; letter-spacing: -.5px; display: flex; align-items: center; gap: 8px; }
+        .brand-logo {
+            width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; font-size: 18px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff;
+            box-shadow: 0 6px 16px -4px var(--accent);
+        }
+        #lang-switcher { display: flex; background: var(--card); padding: 4px; border-radius: 999px; box-shadow: var(--shadow); gap: 2px; }
+        .lang-btn { cursor: pointer; padding: 7px 12px; border: none; border-radius: 999px; font-size: 13px; font-weight: 700; background: transparent; color: var(--muted); transition: all .25s; }
+        .lang-btn.active { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; box-shadow: 0 4px 12px -3px var(--accent); }
 
-        nav { display: flex; gap: 6px; margin-bottom: 20px; }
-        nav button { cursor: pointer; padding: 10px 4px; border: none; border-radius: 8px; flex: 1; font-weight: bold; font-size: 12px; background: #eee; color: #333; }
-        nav button.active { background: #007bff; color: white; }
+        /* ---------- Синхронизация ---------- */
+        #sync-status { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 999px; margin-bottom: 14px; }
+        #sync-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+        #sync-status.ok   { background: var(--ok-soft);   color: var(--ok); }
+        #sync-status.err  { background: var(--bad-soft);  color: var(--bad); }
+        #sync-status.sync { background: var(--warn-soft); color: var(--warn); }
+        #sync-status.sync::before { animation: pulse 1s infinite; }
+        @keyframes pulse { 50% { opacity: .25; } }
 
-        /* Японская тема */
-        body.jp nav button.active { background: #e63946; }
-        body.jp .lang-btn.active  { border-color: #e63946; color: #e63946; background: #fde8ea; }
+        /* ---------- Нижняя навигация ---------- */
+        nav {
+            position: fixed; left: 50%; transform: translateX(-50%);
+            bottom: calc(12px + env(safe-area-inset-bottom));
+            width: min(492px, calc(100% - 28px));
+            display: flex; gap: 4px; padding: 6px; z-index: 10;
+            background: color-mix(in srgb, var(--card) 88%, transparent);
+            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            border-radius: 24px; box-shadow: 0 10px 40px rgba(20,20,60,.18);
+            border: 1px solid var(--line);
+        }
+        nav button {
+            cursor: pointer; padding: 9px 2px; border: none; border-radius: 18px; flex: 1;
+            font-weight: 700; font-size: 11px; background: transparent; color: var(--muted);
+            transition: all .25s; line-height: 1.3;
+        }
+        nav button.active { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; box-shadow: 0 6px 14px -4px var(--accent); }
 
-        .hidden { display: none; }
-        .card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-        input { padding: 12px; border: 1px solid #ddd; width: 100%; margin-bottom: 10px; border-radius: 6px; font-size: 16px; }
-        .word-item { background: white; padding: 10px 14px; margin-top: 8px; border-radius: 8px; display: flex; justify-content: space-between; border-left: 4px solid #007bff; align-items: center; }
-        body.jp .word-item { border-left-color: #e63946; }
-        .stats { font-size: 12px; color: gray; margin: 8px 0; }
+        /* ---------- Общие элементы ---------- */
+        .card { background: var(--card); padding: 20px; border-radius: var(--radius); box-shadow: var(--shadow); animation: rise .35s ease both; }
+        @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+        input, select, textarea { color: var(--text); }
+        input[type=text] {
+            padding: 14px 16px; border: 2px solid var(--line); width: 100%; margin-bottom: 10px;
+            border-radius: 14px; font-size: 16px; background: var(--soft); outline: none; transition: border-color .2s, background .2s;
+        }
+        input[type=text]:focus { border-color: var(--accent); background: var(--card); }
+        .btn-primary {
+            cursor: pointer; width: 100%; border: none; border-radius: 14px; padding: 14px; font-size: 15px; font-weight: 700; color: #fff;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 8px 18px -6px var(--accent); transition: transform .1s;
+        }
+        .btn-primary:active, .q-btn:active, .res-btn:active { transform: scale(.97); }
+        .stats { font-size: 12px; color: var(--muted); margin: 14px 2px 6px; font-weight: 600; }
+
+        /* ---------- Словарь ---------- */
+        .alpha-letter { font-size: 12px; font-weight: 800; color: var(--accent); padding: 14px 6px 4px; letter-spacing: 1px; }
+        .word-item {
+            background: var(--card); padding: 12px 14px; margin-top: 7px; border-radius: 16px; display: flex;
+            justify-content: space-between; align-items: center; gap: 8px; box-shadow: var(--shadow);
+        }
+        .word-text { min-width: 0; overflow-wrap: anywhere; }
+        .word-text b { font-weight: 700; }
+        .word-text span.tr { color: var(--muted); }
+        .level-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+        .del-btn { color: var(--muted); background: var(--soft); border: none; width: 30px; height: 30px; border-radius: 10px; font-size: 14px; cursor: pointer; flex-shrink: 0; }
+        .del-btn:hover { color: var(--bad); background: var(--bad-soft); }
+        .clear-btn { margin-top: 20px; background: none; color: var(--muted); font-size: 12px; border: 1px dashed var(--line); border-radius: 12px; padding: 10px; width: 100%; cursor: pointer; }
+
+        /* ---------- Режимы ---------- */
         .mode-tabs { display: grid; gap: 8px; margin-bottom: 14px; }
         .mode-tabs.cols2 { grid-template-columns: 1fr 1fr; }
         .mode-tabs.cols4 { grid-template-columns: 1fr 1fr; }
-        .mode-tabs button { cursor: pointer; font-size: 12px; padding: 9px 6px; background: #eee; color: #333; border: none; border-radius: 8px; font-weight: bold; line-height: 1.4; }
-        .mode-tabs button.active { background: #007bff; color: white; }
-        body.jp .mode-tabs button.active { background: #e63946; }
-        #score-bar, #score-bar2 { height: 6px; background: #eee; border-radius: 3px; margin: 8px 0 14px; overflow: hidden; }
-        #score-fill, #score-fill2 { height: 100%; background: #28a745; width: 0%; transition: width 0.4s; border-radius: 3px; }
-        .q-btn { cursor: pointer; border: none; border-radius: 8px; font-weight: bold; font-size: 15px; padding: 12px; width: 100%; margin-top: 8px; }
-        .res-btn { cursor: pointer; width: 100%; padding: 14px; font-size: 15px; border-radius: 10px; border: none; font-weight: bold; margin-top: 10px; }
-        .level-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
-        textarea.export-area { width: 100%; height: 80px; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 13px; font-family: monospace; resize: none; background: white; }
-        .q-label { font-size: 12px; color: #aaa; margin: 0 0 6px; }
-        .q-word { font-size: 30px; font-weight: bold; margin: 6px 0 14px; line-height: 1.2; }
-        .a-word { color: #28a745; font-size: 22px; font-weight: bold; margin: 0 0 14px; }
-        .empty-msg { text-align:center; color:#aaa; padding:30px 0; font-size:15px; }
+        .mode-tabs button {
+            cursor: pointer; font-size: 13px; padding: 10px 6px; background: var(--card); color: var(--text);
+            border: 2px solid transparent; border-radius: 14px; font-weight: 700; line-height: 1.4; box-shadow: var(--shadow); transition: all .2s;
+        }
+        .mode-tabs button small { font-weight: 500; font-size: 11px; color: var(--muted); }
+        .mode-tabs button.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+        .mode-tabs button.active small { color: var(--accent); }
 
-        /* Алфавитная группа */
-        .alpha-group { margin-top: 14px; }
-        .alpha-letter { font-size: 11px; font-weight: bold; color: #aaa; padding: 6px 4px 2px; letter-spacing: 1px; }
+        .bar { height: 8px; background: var(--soft); border-radius: 99px; margin: 8px 0 18px; overflow: hidden; }
+        .bar > div { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); width: 0%; transition: width .4s; border-radius: 99px; }
+        .q-label { font-size: 12px; color: var(--muted); margin: 0 0 8px; font-weight: 600; }
+        .q-word { font-size: 34px; font-weight: 800; margin: 10px 0 18px; line-height: 1.15; letter-spacing: -.5px; overflow-wrap: anywhere; }
+        .a-word { color: var(--ok); font-size: 24px; font-weight: 800; margin: 0 0 16px; animation: rise .25s ease both; overflow-wrap: anywhere; }
+        .lvl-badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 99px; background: var(--soft); margin-bottom: 4px; }
+        .q-btn { cursor: pointer; border: none; border-radius: 14px; font-weight: 700; font-size: 15px; padding: 14px; width: 100%; margin-top: 8px; transition: transform .1s; font-family: inherit; }
+        .q-btn.neutral { background: var(--soft); color: var(--text); }
+        .q-btn.no  { background: var(--bad-soft); color: var(--bad); flex: 1; }
+        .q-btn.yes { background: var(--ok-soft);  color: var(--ok);  flex: 1; }
+        .q-btn.main { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
+        .q-btn.dark { background: var(--text); color: var(--bg); }
+        .row { display: flex; gap: 8px; margin-top: 8px; }
+        .res-btn { cursor: pointer; width: 100%; padding: 14px; font-size: 15px; border-radius: 14px; border: none; font-weight: 700; margin-top: 10px; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+        .empty-msg { text-align: center; color: var(--muted); padding: 30px 0; font-size: 15px; }
+        .sum-box { background: var(--soft); border-radius: 14px; padding: 14px; margin: 12px 0; text-align: left; font-size: 14px; line-height: 2; }
 
-        /* Заметки */
+        /* Панель испанских символов */
+        .accent-bar { display: none; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 0 0 10px; }
+        body.es .accent-bar { display: flex; }
+        .accent-bar button { cursor: pointer; border: none; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 16px; min-width: 38px; height: 38px; border-radius: 11px; }
+
+        /* ---------- Правила ---------- */
         .notes-list { display: flex; flex-direction: column; gap: 12px; }
-        .note-card { background: white; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); overflow: hidden; }
-        .note-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px 10px; cursor: pointer; gap: 8px; }
-        .note-title-text { font-weight: bold; font-size: 15px; flex: 1; color: #222; }
-        .note-tag { font-size: 11px; padding: 3px 9px; border-radius: 20px; font-weight: bold; white-space: nowrap; }
-        .note-toggle { color: #aaa; font-size: 18px; padding: 0 4px; transition: transform 0.2s; }
+        .note-card { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; }
+        .note-header { display: flex; align-items: center; justify-content: space-between; padding: 14px; cursor: pointer; gap: 8px; }
+        .note-title-text { font-weight: 700; font-size: 15px; flex: 1; overflow-wrap: anywhere; }
+        .note-tag { font-size: 11px; padding: 4px 9px; border-radius: 99px; font-weight: 700; white-space: nowrap; }
+        .note-toggle { color: var(--muted); font-size: 18px; padding: 0 2px; transition: transform .2s; }
         .note-toggle.open { transform: rotate(180deg); }
-        .note-body { padding: 0 14px 14px; font-size: 14px; line-height: 1.7; color: #333; border-top: 1px solid #f0f0f0; }
-        .note-body h3 { font-size: 15px; color: #007bff; margin: 12px 0 6px; }
-        .note-body strong { color: #222; }
-        .note-body em { color: #555; }
-        .note-body code { background: #f0f4ff; color: #3a3aff; padding: 2px 7px; border-radius: 5px; font-family: monospace; font-size: 13px; }
-        .note-body blockquote { border-left: 3px solid #007bff; margin: 8px 0; padding: 6px 12px; background: #f0f7ff; border-radius: 0 8px 8px 0; color: #555; font-style: italic; }
-        .note-body .example { background: #f6fff6; border-left: 3px solid #28a745; padding: 6px 12px; border-radius: 0 8px 8px 0; margin: 6px 0; font-size: 13px; }
-        .note-body .warning { background: #fffbf0; border-left: 3px solid #ffc107; padding: 6px 12px; border-radius: 0 8px 8px 0; margin: 6px 0; font-size: 13px; }
+        .note-body { padding: 0 16px 16px; font-size: 14px; line-height: 1.7; border-top: 1px solid var(--line); animation: rise .25s ease both; }
+        .note-body h3 { font-size: 15px; color: var(--accent); margin: 14px 0 6px; }
+        .note-body em { color: var(--muted); }
+        .note-body code { background: var(--accent-soft); color: var(--accent); padding: 2px 7px; border-radius: 6px; font-family: ui-monospace, monospace; font-size: 13px; }
+        .note-body blockquote { border-left: 3px solid var(--accent); margin: 8px 0; padding: 6px 12px; background: var(--accent-soft); border-radius: 0 10px 10px 0; font-style: italic; }
+        .note-body .example { background: var(--ok-soft); border-left: 3px solid var(--ok); padding: 8px 12px; border-radius: 0 10px 10px 0; margin: 8px 0; font-size: 13px; }
+        .note-body .warning { background: var(--warn-soft); border-left: 3px solid var(--warn); padding: 8px 12px; border-radius: 0 10px 10px 0; margin: 8px 0; font-size: 13px; }
         .note-body table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 13px; }
-        .note-body th { background: #f0f4ff; color: #007bff; padding: 6px 10px; text-align: left; }
-        .note-body td { padding: 6px 10px; border-bottom: 1px solid #f0f0f0; }
-        .note-editor { background: white; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); overflow: hidden; margin-bottom: 14px; }
-        .editor-toolbar { display: flex; flex-wrap: wrap; gap: 4px; padding: 10px 12px; background: #f8f9fa; border-bottom: 1px solid #eee; }
-        .toolbar-btn { cursor: pointer; border: 1px solid #ddd; background: white; border-radius: 6px; padding: 5px 9px; font-size: 13px; color: #444; white-space: nowrap; }
-        .toolbar-btn:hover { background: #007bff; color: white; border-color: #007bff; }
-        .toolbar-sep { width: 1px; background: #ddd; margin: 2px; }
+        .note-body th { background: var(--accent-soft); color: var(--accent); padding: 7px 10px; text-align: left; }
+        .note-body td { padding: 7px 10px; border-bottom: 1px solid var(--line); }
+        .note-editor { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; margin-bottom: 14px; }
+        .editor-toolbar { display: flex; flex-wrap: wrap; gap: 5px; padding: 10px 12px; background: var(--soft); }
+        .toolbar-btn { cursor: pointer; border: none; background: var(--card); border-radius: 9px; padding: 6px 10px; font-size: 13px; color: var(--text); white-space: nowrap; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+        .toolbar-btn:hover { background: var(--accent); color: #fff; }
+        .toolbar-sep { width: 1px; background: var(--line); margin: 2px; }
         .editor-fields { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
         .editor-fields input { margin: 0; font-size: 15px; }
-        .tag-select { padding: 10px 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; background: white; color: #333; width: 100%; }
-        #note-textarea { width: 100%; min-height: 160px; padding: 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; font-family: sans-serif; resize: vertical; line-height: 1.6; }
+        .tag-select { padding: 12px; border: 2px solid var(--line); border-radius: 14px; font-size: 14px; background: var(--soft); width: 100%; }
+        #note-textarea { width: 100%; min-height: 170px; padding: 12px; border: 2px solid var(--line); background: var(--soft); border-radius: 14px; font-size: 14px; font-family: inherit; resize: vertical; line-height: 1.6; outline: none; }
+        #note-textarea:focus { border-color: var(--accent); }
         .editor-actions { display: flex; gap: 8px; padding: 0 12px 12px; }
         .notes-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-        .notes-header h3 { margin: 0; font-size: 16px; }
-        .add-note-btn { background: #007bff; color: white; border: none; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: bold; cursor: pointer; }
-        .tag-grammar { background:#e8f0fe;color:#1a73e8; } .tag-vocab { background:#e6f4ea;color:#1e8e3e; }
-        .tag-tenses { background:#fce8e6;color:#d93025; } .tag-phrases { background:#fef7e0;color:#f09300; }
-        .tag-tips { background:#f3e8fd;color:#9334e6; }   .tag-other { background:#f1f3f4;color:#5f6368; }
-        .note-actions { display: flex; gap: 6px; }
-        .note-act-btn { background: none; border: none; cursor: pointer; font-size: 16px; padding: 2px 4px; color: #aaa; }
+        .notes-header h3 { margin: 0; font-size: 18px; }
+        .add-note-btn { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border: none; border-radius: 12px; padding: 9px 14px; font-size: 13px; font-weight: 700; cursor: pointer; }
+        .tag-grammar { background:#e0e7ff;color:#4338ca; } .tag-vocab { background:#dcfce7;color:#15803d; }
+        .tag-tenses { background:#fee2e2;color:#b91c1c; } .tag-phrases { background:#fef3c7;color:#b45309; }
+        .tag-tips { background:#f3e8ff;color:#7e22ce; }   .tag-other { background:#e5e7eb;color:#4b5563; }
+        .note-actions { display: flex; gap: 2px; }
+        .note-act-btn { background: none; border: none; cursor: pointer; font-size: 15px; padding: 2px 4px; opacity: .6; }
+        .note-act-btn:hover { opacity: 1; }
     </style>
 </head>
 <body>
 
-<!-- Переключатель языка -->
-<div id="lang-switcher">
-    <button class="lang-btn active" onclick="setLang('en')">🇬🇧 English</button>
-    <button class="lang-btn" onclick="setLang('jp')">🇯🇵 Japanese</button>
+<!-- Шапка + переключатель языка -->
+<div class="topbar">
+    <div class="brand"><div class="brand-logo">文</div>Easy Languages</div>
+    <div id="lang-switcher">
+        <button class="lang-btn active" onclick="setLang('en')">🇬🇧 English</button>
+        <button class="lang-btn" onclick="setLang('es')">🇪🇸 Español</button>
+    </div>
 </div>
 
 <!-- Статус синхронизации -->
-<div id="sync-status" class="sync">⏳ Подключение...</div>
+<div id="sync-status" class="sync">Подключение...</div>
 
 <nav>
     <button id="nb1" class="active" onclick="tab('add')" data-t="nav-dict">📖 Словарь</button>
@@ -114,43 +222,45 @@
 <!-- ========== СЛОВАРЬ ========== -->
 <div id="add">
     <div class="card">
-        <input type="text" id="e" data-ph="ph-word1" placeholder="English...">
-        <input type="text" id="r" data-ph="ph-word2" placeholder="Перевод (через / или ,)...">
-        <button onclick="addWord()" style="background:#28a745;color:white;width:100%;border:none;border-radius:8px;padding:12px;font-size:15px;font-weight:bold;cursor:pointer;" data-t="btn-save">Сохранить</button>
+        <input type="text" id="e" data-ph="ph-word1" placeholder="English..." autocapitalize="off" autocomplete="off">
+        <div class="accent-bar" data-target="e"></div>
+        <input type="text" id="r" data-ph="ph-word2" placeholder="Перевод (через / или ,)..." autocomplete="off">
+        <button class="btn-primary" onclick="addWord()" data-t="btn-save">Сохранить</button>
     </div>
     <input type="text" id="search" data-ph="ph-search" placeholder="🔍 Поиск..." oninput="render()" style="margin-top:14px;">
     <div id="list"></div>
-    <button onclick="clearAll()" style="margin-top:14px;background:none;color:gray;font-size:11px;border:1px solid #ccc;border-radius:6px;padding:8px;width:100%;cursor:pointer;" data-t="btn-clear">Очистить все слова</button>
+    <button class="clear-btn" onclick="clearAll()" data-t="btn-clear">Очистить все слова</button>
 </div>
 
 <!-- ========== ТРЕНИРОВКА ========== -->
 <div id="quiz" class="hidden">
     <div class="mode-tabs cols4">
-        <button id="qt1" class="active" onclick="setQuizMode('flash-en')">👁 <span data-t="dir-fwd"></span><br><span style="font-weight:normal;font-size:11px;" data-t="mode-flash">знаю/не знаю</span></button>
-        <button id="qt2" onclick="setQuizMode('type-en')">✍️ <span data-t="dir-fwd"></span><br><span style="font-weight:normal;font-size:11px;" data-t="mode-type">написать</span></button>
-        <button id="qt3" onclick="setQuizMode('flash-ru')">👁 <span data-t="dir-rev"></span><br><span style="font-weight:normal;font-size:11px;" data-t="mode-flash">знаю/не знаю</span></button>
-        <button id="qt4" onclick="setQuizMode('type-ru')">✍️ <span data-t="dir-rev"></span><br><span style="font-weight:normal;font-size:11px;" data-t="mode-type">написать</span></button>
+        <button id="qt1" class="active" onclick="setQuizMode('flash-en')">👁 <span data-t="dir-fwd"></span><br><small data-t="mode-flash">знаю/не знаю</small></button>
+        <button id="qt2" onclick="setQuizMode('type-en')">✍️ <span data-t="dir-fwd"></span><br><small data-t="mode-type">написать</small></button>
+        <button id="qt3" onclick="setQuizMode('flash-ru')">👁 <span data-t="dir-rev"></span><br><small data-t="mode-flash">знаю/не знаю</small></button>
+        <button id="qt4" onclick="setQuizMode('type-ru')">✍️ <span data-t="dir-rev"></span><br><small data-t="mode-type">написать</small></button>
     </div>
     <div id="quiz-empty" class="hidden card"><div class="empty-msg" data-t="quiz-empty">🎉 Слабых слов нет!</div></div>
     <div id="quiz-card" class="card" style="text-align:center;">
-        <div id="q-count" class="stats"></div>
-        <div id="score-bar"><div id="score-fill"></div></div>
-        <div id="q-level" style="font-size:12px;margin-bottom:4px;"></div>
+        <div id="q-count" class="stats" style="margin-top:0;"></div>
+        <div class="bar"><div id="score-fill"></div></div>
+        <div id="q-level" class="lvl-badge"></div>
         <p id="q-label" class="q-label"></p>
         <div id="q-word" class="q-word"></div>
         <div id="qmode-flash">
             <div id="q-answer" class="a-word hidden"></div>
-            <button class="q-btn" onclick="showAns('q')" style="background:#eee;color:#333;" data-t="btn-show">👁 Показать ответ</button>
-            <div style="display:flex;gap:8px;margin-top:8px;">
-                <button class="q-btn" onclick="markQ(false)" style="background:#f8d7da;color:#721c24;flex:1;" data-t="btn-no">✗ Не знал</button>
-                <button class="q-btn" onclick="markQ(true)" style="background:#d4edda;color:#155724;flex:1;" data-t="btn-yes">✓ Знал</button>
+            <button class="q-btn neutral" onclick="showAns('q')" data-t="btn-show">👁 Показать ответ</button>
+            <div class="row">
+                <button class="q-btn no" onclick="markQ(false)" data-t="btn-no">✗ Не знал</button>
+                <button class="q-btn yes" onclick="markQ(true)" data-t="btn-yes">✓ Знал</button>
             </div>
         </div>
         <div id="qmode-type" class="hidden">
-            <input type="text" id="q-type-input" placeholder="Введи ответ..." style="text-align:center;font-size:18px;">
-            <button class="q-btn" onclick="checkQType()" style="background:#007bff;color:white;" data-t="btn-check">Проверить</button>
-            <div id="q-type-result" style="font-size:15px;margin:10px 0;min-height:22px;"></div>
-            <button id="q-next-type" class="q-btn hidden" onclick="nextQ()" style="background:#555;color:white;" data-t="btn-next">Дальше →</button>
+            <input type="text" id="q-type-input" placeholder="Введи ответ..." style="text-align:center;font-size:18px;" autocapitalize="off" autocomplete="off">
+            <div class="accent-bar" data-target="q-type-input"></div>
+            <button class="q-btn main" onclick="checkQType()" data-t="btn-check">Проверить</button>
+            <div id="q-type-result" style="font-size:16px;margin:12px 0;min-height:22px;font-weight:600;"></div>
+            <button id="q-next-type" class="q-btn dark hidden" onclick="nextQ()" data-t="btn-next">Дальше →</button>
         </div>
     </div>
     <div id="quiz-results" class="hidden card" style="text-align:center;"><div id="quiz-results-body"></div></div>
@@ -159,21 +269,21 @@
 <!-- ========== ПОВТОРЕНИЕ ========== -->
 <div id="review" class="hidden">
     <div class="mode-tabs cols2">
-        <button id="rt1" class="active" onclick="setReviewMode('flash-en')">👁 <span data-t="dir-fwd"></span><br><span style="font-weight:normal;font-size:11px;" data-t="mode-flash">знаю/не знаю</span></button>
-        <button id="rt2" onclick="setReviewMode('flash-ru')">👁 <span data-t="dir-rev"></span><br><span style="font-weight:normal;font-size:11px;" data-t="mode-flash">знаю/не знаю</span></button>
+        <button id="rt1" class="active" onclick="setReviewMode('flash-en')">👁 <span data-t="dir-fwd"></span><br><small data-t="mode-flash">знаю/не знаю</small></button>
+        <button id="rt2" onclick="setReviewMode('flash-ru')">👁 <span data-t="dir-rev"></span><br><small data-t="mode-flash">знаю/не знаю</small></button>
     </div>
     <div id="review-empty" class="hidden card"><div class="empty-msg" data-t="review-empty">📚 Нет слов для повторения</div></div>
     <div id="review-card" class="card" style="text-align:center;">
-        <div id="r-count" class="stats"></div>
-        <div id="score-bar2"><div id="score-fill2"></div></div>
-        <div id="r-level" style="font-size:12px;margin-bottom:4px;"></div>
+        <div id="r-count" class="stats" style="margin-top:0;"></div>
+        <div class="bar"><div id="score-fill2"></div></div>
+        <div id="r-level" class="lvl-badge"></div>
         <p id="r-label" class="q-label"></p>
         <div id="r-word" class="q-word"></div>
         <div id="r-answer" class="a-word hidden"></div>
-        <button class="q-btn" onclick="showAns('r')" style="background:#eee;color:#333;" data-t="btn-show">👁 Показать ответ</button>
-        <div style="display:flex;gap:8px;margin-top:8px;">
-            <button class="q-btn" onclick="markR(false)" style="background:#f8d7da;color:#721c24;flex:1;" data-t="btn-no">✗ Не знал</button>
-            <button class="q-btn" onclick="markR(true)" style="background:#d4edda;color:#155724;flex:1;" data-t="btn-yes">✓ Знал</button>
+        <button class="q-btn neutral" onclick="showAns('r')" data-t="btn-show">👁 Показать ответ</button>
+        <div class="row">
+            <button class="q-btn no" onclick="markR(false)" data-t="btn-no">✗ Не знал</button>
+            <button class="q-btn yes" onclick="markR(true)" data-t="btn-yes">✓ Знал</button>
         </div>
     </div>
     <div id="review-results" class="hidden card" style="text-align:center;"><div id="review-results-body"></div></div>
@@ -209,8 +319,8 @@
                 <textarea id="note-textarea" placeholder="Текст правила...&#10;**жирный**, _курсив_, `код`&#10;### Заголовок&#10;> Цитата&#10;[example]Пример[/example]&#10;[warn]Важно[/warn]"></textarea>
             </div>
             <div class="editor-actions">
-                <button onclick="saveNote()" style="background:#007bff;color:white;flex:2;border:none;border-radius:8px;padding:11px;font-size:14px;font-weight:bold;cursor:pointer;">💾 Сохранить</button>
-                <button onclick="cancelNote()" style="background:#eee;color:#555;flex:1;border:none;border-radius:8px;padding:11px;font-size:14px;font-weight:bold;cursor:pointer;">Отмена</button>
+                <button class="q-btn main" onclick="saveNote()" style="flex:2;margin:0;">💾 Сохранить</button>
+                <button class="q-btn neutral" onclick="cancelNote()" style="flex:1;margin:0;">Отмена</button>
             </div>
         </div>
     </div>
@@ -221,16 +331,16 @@
         </div>
         <input type="text" id="notes-search" placeholder="🔍 Поиск по правилам..." oninput="renderNotes()" style="margin-bottom:12px;">
         <div id="notes-list" class="notes-list"></div>
-        <div id="notes-empty" class="hidden" style="text-align:center;color:#aaa;padding:40px 0;font-size:15px;">📝 Правил пока нет</div>
+        <div id="notes-empty" class="hidden empty-msg">📝 Правил пока нет</div>
     </div>
 </div>
 
-<!-- Firebase SDK -->
+<!-- Firebase SDK: только подключение, вся логика ниже -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getDatabase, ref, onValue, set, get } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+import { getDatabase, ref, set, get } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
-// ============ FIREBASE CONFIG ============
+// ============ FIREBASE CONFIG (без изменений) ============
 const firebaseConfig = {
     apiKey: "AIzaSyDwE_t1SmaGIYOt9XDmLQyCiTu0QY2JVxQ",
     authDomain: "jaoa-13e90.firebaseapp.com",
@@ -244,83 +354,8 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db  = getDatabase(app);
 
-// ============ СИНХРОНИЗАЦИЯ ============
-let saveTimeout = null;
-
-// Всегда читаем из window.currentLang — он обновляется основным скриптом
-function dbPath(key) {
-    return `data_${window.currentLang || 'en'}/${key}`;
-}
-
-// Загрузка данных из Firebase при старте
-async function loadFromFirebase() {
-    setSyncStatus('sync', '⏳ Загрузка...');
-    try {
-        // Слова
-        const wordsSnap = await get(ref(db, dbPath('words')));
-        if (wordsSnap.exists()) {
-            myWords = wordsSnap.val() || [];
-            if (!Array.isArray(myWords)) myWords = Object.values(myWords);
-        } else {
-            // Первый раз — мигрируем из localStorage если есть
-            const local = localStorage.getItem('myWords_' + currentLang) || localStorage.getItem('myWords');
-            if (local) { myWords = JSON.parse(local); await saveToFirebase('words', myWords); }
-        }
-        // Заметки
-        const notesSnap = await get(ref(db, dbPath('notes')));
-        if (notesSnap.exists()) {
-            myNotes = notesSnap.val() || [];
-            if (!Array.isArray(myNotes)) myNotes = Object.values(myNotes);
-        } else {
-            const local = localStorage.getItem('myNotes');
-            if (local) { myNotes = JSON.parse(local); await saveToFirebase('notes', myNotes); }
-        }
-        setSyncStatus('ok', '✅ Синхронизировано');
-        render(); renderNotes();
-    } catch(e) {
-        setSyncStatus('err', '❌ Нет соединения — данные локальные');
-        // Откат на localStorage
-        const w = localStorage.getItem('myWords_' + (window.currentLang||'en')) || localStorage.getItem('myWords');
-        const n = localStorage.getItem('myNotes_' + (window.currentLang||'en')) || localStorage.getItem('myNotes');
-        if (w) myWords = JSON.parse(w);
-        if (n) myNotes = JSON.parse(n);
-        render(); renderNotes();
-    }
-}
-
-async function saveToFirebase(key, data) {
-    try {
-        await set(ref(db, dbPath(key)), data);
-        setSyncStatus('ok', '✅ Сохранено');
-        // Тоже в localStorage как резерв
-        localStorage.setItem('myWords_' + (window.currentLang||'en'), JSON.stringify(myWords));
-        localStorage.setItem('myNotes_' + (window.currentLang||'en'), JSON.stringify(myNotes));
-    } catch(e) {
-        setSyncStatus('err', '❌ Ошибка сохранения');
-    }
-}
-
-function setSyncStatus(cls, text) {
-    const el = document.getElementById('sync-status');
-    el.className = cls;
-    el.innerText = text;
-}
-
-// Дебаунс — не сохраняем на каждое нажатие, а через 1 сек после последнего
-function scheduleSave(key, data) {
-    clearTimeout(saveTimeout);
-    setSyncStatus('sync', '⏳ Сохранение...');
-    saveTimeout = setTimeout(() => saveToFirebase(key, data), 1000);
-}
-
-// Делаем функции глобальными для доступа из обычного кода ниже
-window._fbSaveWords = () => scheduleSave('words', myWords);
-window._fbSaveNotes = () => scheduleSave('notes', myNotes);
-window._fbLoad = loadFromFirebase;
-window._setSyncStatus = setSyncStatus;
-
-// Старт
-loadFromFirebase();
+window._fb = { db, ref, set, get };
+window.dispatchEvent(new Event('fb-ready'));
 </script>
 
 <script>
@@ -354,70 +389,73 @@ const LANGS = {
         'lbl-type-fwd': 'Type translation...',
         'lbl-type-rev': 'Type in English...',
     },
-    jp: {
-        'nav-dict':   '📖 単語帳',
-        'nav-train':  '💪 練習',
-        'nav-review': '🔄 復習',
-        'nav-notes':  '📝 ルール',
-        'ph-word1':   '日本語...',
-        'ph-word2':   'ロシア語 (/ か , で区切る)...',
-        'ph-search':  '🔍 検索...',
-        'btn-save':   '保存',
-        'btn-clear':  '全削除',
-        'btn-show':   '👁 答えを見る',
-        'btn-yes':    '✓ 知ってた',
-        'btn-no':     '✗ 知らなかった',
-        'btn-check':  '確認',
-        'btn-next':   '次へ →',
-        'dir-fwd':    'JP→RU',
-        'dir-rev':    'RU→JP',
-        'mode-flash': '知る/知らない',
-        'mode-type':  '書く',
-        'quiz-empty': '🎉 弱い単語なし！🔄へ',
-        'review-empty':'📚 復習する単語がありません',
-        'lbl-fwd':    '🇯🇵 ロシア語に翻訳:',
-        'lbl-rev':    '🇷🇺 日本語に翻訳:',
-        'lbl-type-fwd': '翻訳を入力...',
-        'lbl-type-rev': '日本語で入力...',
+    es: {
+        'nav-dict':   '📖 Vocabulario',
+        'nav-train':  '💪 Practicar',
+        'nav-review': '🔄 Repasar',
+        'nav-notes':  '📝 Reglas',
+        'ph-word1':   'Palabra en español...',
+        'ph-word2':   'Traducción al ruso (usa / o ,)...',
+        'ph-search':  '🔍 Buscar...',
+        'btn-save':   'Guardar',
+        'btn-clear':  'Borrar todas las palabras',
+        'btn-show':   '👁 Ver respuesta',
+        'btn-yes':    '✓ Lo sabía',
+        'btn-no':     '✗ No lo sabía',
+        'btn-check':  'Comprobar',
+        'btn-next':   'Siguiente →',
+        'dir-fwd':    'ES→RU',
+        'dir-rev':    'RU→ES',
+        'mode-flash': 'sé / no sé',
+        'mode-type':  'escribir',
+        'quiz-empty': '🎉 ¡No hay palabras débiles! Ve a 🔄',
+        'review-empty':'📚 Aún no hay palabras para repasar',
+        'lbl-fwd':    '🇪🇸 Traduce al ruso:',
+        'lbl-rev':    '🇷🇺 Traduce al español:',
+        'lbl-type-fwd': 'Escribe la traducción...',
+        'lbl-type-rev': 'Escribe en español...',
     }
 };
 
-let currentLang = localStorage.getItem('lang') || 'en';
-window.currentLang = currentLang; // доступно Firebase модулю
+// Старое значение 'jp' в localStorage больше не поддерживается
+let currentLang = localStorage.getItem('lang');
+if (!LANGS[currentLang]) currentLang = 'en';
+window.currentLang = currentLang;
 
-function setLang(lang) {
-    currentLang = lang;
-    window.currentLang = lang; // обновляем сразу — Firebase модуль прочитает правильный путь
-    localStorage.setItem('lang', lang);
-    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-    document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
-    document.body.className = lang === 'jp' ? 'jp' : '';
-    applyTranslations();
-    // Очищаем и перезагружаем данные для выбранного языка
-    myWords = []; myNotes = [];
-    render(); renderNotes();
-    if (window._fbLoad) window._fbLoad();
-}
-
-function t(key) { return LANGS[currentLang][key] || key; }
+function t(key) { return (LANGS[currentLang] && LANGS[currentLang][key]) || key; }
 
 function applyTranslations() {
-    document.querySelectorAll('[data-t]').forEach(el => {
-        const key = el.getAttribute('data-t');
-        el.innerText = t(key);
-    });
-    document.querySelectorAll('[data-ph]').forEach(el => {
-        el.placeholder = t(el.getAttribute('data-ph'));
-    });
+    document.querySelectorAll('[data-t]').forEach(el => { el.innerText = t(el.getAttribute('data-t')); });
+    document.querySelectorAll('[data-ph]').forEach(el => { el.placeholder = t(el.getAttribute('data-ph')); });
+}
+
+function paintLangUI() {
+    document.body.className = currentLang === 'es' ? 'es' : '';
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    const btn = document.querySelector(`.lang-btn[onclick="setLang('${currentLang}')"]`);
+    if (btn) btn.classList.add('active');
+    document.querySelector('meta[name=theme-color]').content = currentLang === 'es' ? '#e8452c' : '#4f46e5';
+}
+
+function setLang(lang) {
+    if (lang === currentLang) return;
+    flushSaves(); // сначала дописываем несохранённое в ПРЕЖНИЙ язык
+    currentLang = lang;
+    window.currentLang = lang;
+    localStorage.setItem('lang', lang);
+    paintLangUI();
+    applyTranslations();
+    myWords = []; myNotes = [];
+    render(); renderNotes();
+    loadFromFirebase();
 }
 
 // ============================================================
 // ДАННЫЕ
 // ============================================================
 const LEVEL_LABELS = ['🔴 Новое','🟠 Сложное','🟡 Учу','🟢 Знаю','💙 Хорошо','⭐ Отлично'];
-const LEVEL_COLORS = ['#dc3545','#fd7e14','#ffc107','#28a745','#007bff','#6f42c1'];
+const LEVEL_COLORS = ['#dc3545','#fd7e14','#f5b50a','#28a745','#3b82f6','#8b5cf6'];
 const COOLDOWN     = [0, 2, 5, 11, 24, 49];
-// Улучшенные веса: ещё сильнее давим слабые, ещё реже показываем сильные
 const W            = [120, 50, 18, 5, 1, 1];
 const REVIEW_THRESHOLD = 3;
 
@@ -429,52 +467,136 @@ let quizMode = 'flash-en';
 let qScore={correct:0,total:0}, qRecent=[], qCurrent=null, qAnswerShown=false;
 let reviewMode = 'flash-en';
 let rScore={correct:0,total:0}, rRecent=[], rCurrent=null, rAnswerShown=false;
-
-// Стрик ошибок — если ошибся 2+ раза подряд, уровень падает на 2
 let qErrorStreak = {};
 
 function ensureLevels() { myWords.forEach(w=>{if(w.level===undefined)w.level=0;}); }
 function weakWords()   { return myWords.filter(w=>(w.level||0)<REVIEW_THRESHOLD); }
 function strongWords() { return myWords.filter(w=>(w.level||0)>=REVIEW_THRESHOLD); }
 
-// Нормализуем варианты ответа: разбиваем по / и ,
-function getVariants(str) {
-    return str.toLowerCase()
-        .split(/[\/,]/)
-        .map(v => v.trim())
-        .filter(v => v.length > 0);
-}
+function escHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 
+function getVariants(str) {
+    return str.toLowerCase().split(/[\/,]/).map(v => v.trim()).filter(v => v.length > 0);
+}
+// без диакритики (á→a, ü→u); ñ тоже упрощается — считаем это допустимой опечаткой
+function stripAccents(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
 function checkAnswer(input, correct) {
     const inp = input.toLowerCase().trim();
-    return getVariants(correct).some(v => v === inp);
+    const vars = getVariants(correct);
+    if (vars.some(v => v === inp)) return true;
+    if (currentLang === 'es') { const si = stripAccents(inp); return vars.some(v => stripAccents(v) === si); }
+    return false;
 }
 
 // ============================================================
-// АЛГОРИТМ (улучшенный)
+// СИНХРОНИЗАЦИЯ (Firebase: data_<lang>/words и data_<lang>/notes)
+// ============================================================
+let loadToken = 0;
+let saveTimer = null;
+const pending = {};
+
+function dbPath(lang, key) { return `data_${lang}/${key}`; }
+function lsKey(lang, key)  { return (key === 'words' ? 'myWords_' : 'myNotes_') + lang; }
+
+function setSyncStatus(cls, text) {
+    const el = document.getElementById('sync-status');
+    el.className = cls; el.innerText = text;
+}
+
+function toArr(v) { if (!v) return []; return Array.isArray(v) ? v.filter(Boolean) : Object.values(v); }
+
+async function loadFromFirebase() {
+    const lang = currentLang, token = ++loadToken;
+    const fb = window._fb;
+    setSyncStatus('sync', 'Загрузка...');
+
+    const readLocal = (key) => {
+        let raw = localStorage.getItem(lsKey(lang, key));
+        // старые ключи без суффикса относились только к английскому
+        if (raw === null && lang === 'en') raw = localStorage.getItem(key === 'words' ? 'myWords' : 'myNotes');
+        try { return raw ? JSON.parse(raw) : null; } catch(e) { return null; }
+    };
+
+    if (!fb) { // Firebase ещё не загрузился — покажем локальные данные, дальше сработает fb-ready
+        myWords = readLocal('words') || []; myNotes = readLocal('notes') || [];
+        render(); renderNotes();
+        return;
+    }
+    try {
+        const wordsSnap = await fb.get(fb.ref(fb.db, dbPath(lang, 'words')));
+        const notesSnap = await fb.get(fb.ref(fb.db, dbPath(lang, 'notes')));
+        if (token !== loadToken) return; // язык успели переключить — этот ответ уже не нужен
+
+        if (wordsSnap.exists()) myWords = toArr(wordsSnap.val());
+        else {
+            const local = readLocal('words');
+            myWords = local ? toArr(local) : [];
+            if (myWords.length) await fb.set(fb.ref(fb.db, dbPath(lang, 'words')), myWords);
+        }
+        if (notesSnap.exists()) myNotes = toArr(notesSnap.val());
+        else {
+            const local = readLocal('notes');
+            myNotes = local ? toArr(local) : [];
+            if (myNotes.length) await fb.set(fb.ref(fb.db, dbPath(lang, 'notes')), myNotes);
+        }
+        if (token !== loadToken) return;
+        localStorage.setItem(lsKey(lang,'words'), JSON.stringify(myWords));
+        localStorage.setItem(lsKey(lang,'notes'), JSON.stringify(myNotes));
+        setSyncStatus('ok', 'Синхронизировано');
+    } catch(e) {
+        if (token !== loadToken) return;
+        setSyncStatus('err', 'Нет соединения — данные локальные');
+        myWords = toArr(readLocal('words')); myNotes = toArr(readLocal('notes'));
+    }
+    render(); renderNotes();
+}
+
+// Сохранение с дебаунсом. Язык и данные запоминаются В МОМЕНТ изменения,
+// поэтому быстрое переключение языка не перепишет чужой список.
+function scheduleSave(key) {
+    const data = key === 'words' ? myWords : myNotes;
+    pending[currentLang + '|' + key] = { lang: currentLang, key, data };
+    try { localStorage.setItem(lsKey(currentLang, key), JSON.stringify(data)); } catch(e) {}
+    setSyncStatus('sync', 'Сохранение...');
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(flushSaves, 800);
+}
+async function flushSaves() {
+    clearTimeout(saveTimer);
+    const items = Object.values(pending);
+    Object.keys(pending).forEach(k => delete pending[k]);
+    if (!items.length) return;
+    const fb = window._fb;
+    if (!fb) { setSyncStatus('err', 'Нет соединения — данные локальные'); return; }
+    try {
+        for (const it of items) await fb.set(fb.ref(fb.db, dbPath(it.lang, it.key)), it.data);
+        setSyncStatus('ok', 'Сохранено');
+    } catch(e) { setSyncStatus('err', 'Ошибка сохранения'); }
+}
+window._fbSaveWords = () => scheduleSave('words');
+window._fbSaveNotes = () => scheduleSave('notes');
+window.addEventListener('pagehide', flushSaves);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushSaves(); });
+window.addEventListener('fb-ready', () => { loadFromFirebase(); });
+
+// ============================================================
+// АЛГОРИТМ ПОДБОРА СЛОВ (без изменений)
 // ============================================================
 function pickFrom(pool, recentArr) {
     if (!pool.length) return null;
-
-    // Фильтруем по cooldown
     let available = pool.filter(w => {
         let li = recentArr.lastIndexOf(w.en);
         return li === -1 || (recentArr.length - li) > COOLDOWN[Math.min(w.level,5)];
     });
-
-    // Если все в кулдауне — берём самое давнее
     if (!available.length) {
         available = [...pool].sort((a,b) => recentArr.lastIndexOf(a.en) - recentArr.lastIndexOf(b.en));
         available = [available[0]];
     }
-
-    // Взвешенный выбор — слова с ошибочным стриком получают +50% веса
     let total = available.reduce((s,w) => {
         let base = W[Math.min(w.level,5)];
         let bonus = (qErrorStreak[w.en] || 0) >= 2 ? base * 0.5 : 0;
         return s + base + bonus;
     }, 0);
-
     let rand = Math.random() * total;
     let chosen = available[0];
     for (let w of available) {
@@ -483,7 +605,6 @@ function pickFrom(pool, recentArr) {
         rand -= (base + bonus);
         if (rand <= 0) { chosen = w; break; }
     }
-
     recentArr.push(chosen.en);
     if (recentArr.length > 60) recentArr.shift();
     return { en: chosen.en, ru: chosen.ru, level: chosen.level };
@@ -492,17 +613,15 @@ function pickFrom(pool, recentArr) {
 function updateLevel(en, knew) {
     let w = myWords.find(x => x.en === en);
     if (!w) return;
-
     if (knew) {
         qErrorStreak[en] = 0;
         w.level = Math.min((w.level||0)+1, 5);
     } else {
         qErrorStreak[en] = (qErrorStreak[en] || 0) + 1;
-        // Стрик 2+ ошибок → падаем на 2 уровня
         let drop = qErrorStreak[en] >= 2 ? 2 : 1;
         w.level = Math.max((w.level||0) - drop, 0);
     }
-    if (window._fbSaveWords) window._fbSaveWords();
+    window._fbSaveWords();
 }
 
 // ============================================================
@@ -514,60 +633,54 @@ function addWord() {
     if (!en || !ru) return;
     if (myWords.find(w => w.en.toLowerCase() === en.toLowerCase())) { alert("Уже есть!"); return; }
     myWords.push({ en, ru, level: 0 });
-    if (window._fbSaveWords) window._fbSaveWords();
+    window._fbSaveWords();
     render();
     document.getElementById('e').value = '';
     document.getElementById('r').value = '';
+    document.getElementById('e').focus();
 }
 
 function render() {
     ensureLevels();
     let q = (document.getElementById('search').value || '').toLowerCase();
-    let d = document.getElementById('list');
     let filtered = myWords
         .filter(w => !q || w.en.toLowerCase().includes(q) || w.ru.toLowerCase().includes(q))
-        .sort((a,b) => a.en.localeCompare(b.en, 'en')); // Алфавитный порядок
+        .sort((a,b) => a.en.localeCompare(b.en, currentLang));
 
     let counts = [0,0,0,0,0,0];
     myWords.forEach(w => counts[Math.min(w.level||0,5)]++);
-    d.innerHTML = `<div class="stats">Слов: ${myWords.length} &nbsp;·&nbsp; 💪 ${counts[0]+counts[1]+counts[2]} &nbsp;·&nbsp; 🔄 ${counts[3]+counts[4]+counts[5]}</div>`;
+    let html = `<div class="stats">Слов: ${myWords.length} &nbsp;·&nbsp; 💪 ${counts[0]+counts[1]+counts[2]} &nbsp;·&nbsp; 🔄 ${counts[3]+counts[4]+counts[5]}</div>`;
 
-    // Группировка по первой букве
     let currentLetter = '';
-    filtered.forEach((w, i) => {
-        let letter = w.en[0].toUpperCase();
-        if (letter !== currentLetter) {
-            currentLetter = letter;
-            d.innerHTML += `<div class="alpha-letter">${letter}</div>`;
-        }
+    filtered.forEach(w => {
+        let letter = (w.en[0] || '').toUpperCase();
+        if (letter !== currentLetter) { currentLetter = letter; html += `<div class="alpha-letter">${escHtml(letter)}</div>`; }
         let lvl = Math.min(w.level||0,5);
-        // Находим реальный индекс в myWords
-        let realIdx = myWords.findIndex(x => x.en === w.en);
-        d.innerHTML += `<div class="word-item">
-            <span><span class="level-dot" style="background:${LEVEL_COLORS[lvl]};"></span><b>${w.en}</b> — ${w.ru}</span>
-            <button onclick="delWord(${realIdx})" style="color:red;background:none;border:none;font-size:18px;padding:4px 8px;cursor:pointer;">✕</button>
+        let realIdx = myWords.indexOf(w);
+        html += `<div class="word-item">
+            <span class="word-text"><span class="level-dot" style="background:${LEVEL_COLORS[lvl]};"></span><b>${escHtml(w.en)}</b> <span class="tr">— ${escHtml(w.ru)}</span></span>
+            <button class="del-btn" onclick="delWord(${realIdx})">✕</button>
         </div>`;
     });
+    document.getElementById('list').innerHTML = html;
 }
 
-function delWord(i) { myWords.splice(i,1); if(window._fbSaveWords)window._fbSaveWords(); render(); }
+function delWord(i) { myWords.splice(i,1); window._fbSaveWords(); render(); }
 function clearAll() {
-    if(confirm("Удалить все слова?")) {
-        myWords=[];
-        if(window._fbSaveWords)window._fbSaveWords();
-        render();
-    }
+    if (confirm("Удалить все слова?")) { myWords = []; window._fbSaveWords(); render(); }
 }
 
 // ============================================================
 // ВКЛАДКИ
 // ============================================================
 function tab(name) {
-    ['add','quiz','review','notes'].forEach(x => document.getElementById(x).className = x===name?'':'hidden');
-    ['nb1','nb2','nb3','nb4'].forEach((id,i) => document.getElementById(id).className = i===(['add','quiz','review','notes'].indexOf(name))?'active':'');
+    const names = ['add','quiz','review','notes'];
+    names.forEach(x => document.getElementById(x).className = x===name?'':'hidden');
+    ['nb1','nb2','nb3','nb4'].forEach((id,i) => document.getElementById(id).className = i===names.indexOf(name)?'active':'');
     if(name==='quiz')   startQuiz();
     if(name==='review') startReview();
     if(name==='notes')  renderNotes();
+    window.scrollTo({top:0});
 }
 
 // ============================================================
@@ -577,6 +690,9 @@ function setQuizMode(m) {
     quizMode=m;
     ['flash-en','type-en','flash-ru','type-ru'].forEach((x,i)=>document.getElementById('qt'+(i+1)).className=x===m?'active':'');
     startQuiz();
+}
+function setLevelBadge(id, lvl){
+    const el=document.getElementById(id); el.innerText=LEVEL_LABELS[lvl]; el.style.color=LEVEL_COLORS[lvl];
 }
 function startQuiz() {
     ensureLevels(); qScore={correct:0,total:0}; qRecent=[];
@@ -591,9 +707,7 @@ function nextQ() {
     if(!pool.length){document.getElementById('quiz-card').classList.add('hidden');document.getElementById('quiz-empty').classList.remove('hidden');return;}
     if(qScore.total>0&&qScore.total%20===0){showQuizSummary();return;}
     qCurrent=pickFrom(pool,qRecent); if(!qCurrent)return; qAnswerShown=false;
-    let lvl=Math.min(qCurrent.level||0,5);
-    document.getElementById('q-level').innerText=LEVEL_LABELS[lvl];
-    document.getElementById('q-level').style.color=LEVEL_COLORS[lvl];
+    setLevelBadge('q-level', Math.min(qCurrent.level||0,5));
     let isRU=quizMode==='flash-ru'||quizMode==='type-ru';
     document.getElementById('q-label').innerText=isRU?t('lbl-rev'):t('lbl-fwd');
     document.getElementById('q-word').innerText=isRU?qCurrent.ru:qCurrent.en;
@@ -601,7 +715,14 @@ function nextQ() {
     document.getElementById('qmode-flash').classList.toggle('hidden',!isFlash);
     document.getElementById('qmode-type').classList.toggle('hidden',isFlash);
     if(isFlash){document.getElementById('q-answer').innerText=isRU?qCurrent.en:qCurrent.ru;document.getElementById('q-answer').classList.add('hidden');}
-    else{document.getElementById('q-type-input').value='';document.getElementById('q-type-result').innerText='';document.getElementById('q-next-type').classList.add('hidden');document.getElementById('q-type-input').placeholder=isRU?t('lbl-type-rev'):t('lbl-type-fwd');setTimeout(()=>document.getElementById('q-type-input').focus(),100);}
+    else{
+        document.getElementById('q-type-input').value='';document.getElementById('q-type-result').innerText='';
+        document.getElementById('q-next-type').classList.add('hidden');
+        document.getElementById('q-type-input').placeholder=isRU?t('lbl-type-rev'):t('lbl-type-fwd');
+        // спецсимволы нужны только когда пишем по-испански (направление RU→ES)
+        document.querySelector('#qmode-type .accent-bar').style.visibility = isRU ? 'visible' : 'hidden';
+        setTimeout(()=>document.getElementById('q-type-input').focus(),100);
+    }
     updateQCount();
 }
 function updateQCount(){
@@ -620,11 +741,13 @@ function markQ(knew){
 }
 function checkQType(){
     let inp=document.getElementById('q-type-input').value.trim(); if(!inp)return;
+    if(!document.getElementById('q-next-type').classList.contains('hidden'))return; // уже проверено
     let isRU=quizMode==='type-ru';
     let correct=isRU?qCurrent.en:qCurrent.ru;
     let ok=checkAnswer(inp,correct);
-    qScore.total++; if(ok){qScore.correct++;document.getElementById('q-type-result').innerHTML='<span style="color:#28a745">✓ Верно!</span>';}
-    else{document.getElementById('q-type-result').innerHTML=`<span style="color:#dc3545">✗ ${correct}</span>`;}
+    qScore.total++;
+    if(ok){qScore.correct++;document.getElementById('q-type-result').innerHTML='<span style="color:var(--ok)">✓ Верно!</span>';}
+    else{document.getElementById('q-type-result').innerHTML=`<span style="color:var(--bad)">✗ ${escHtml(correct)}</span>`;}
     updateLevel(qCurrent.en,ok); updateQCount(); document.getElementById('q-next-type').classList.remove('hidden');
 }
 document.getElementById('q-type-input').addEventListener('keydown',e=>{
@@ -633,7 +756,7 @@ document.getElementById('q-type-input').addEventListener('keydown',e=>{
 function showQuizSummary(){
     document.getElementById('quiz-card').classList.add('hidden');document.getElementById('quiz-results').classList.remove('hidden');
     let pct=Math.round(qScore.correct/qScore.total*100); let emoji=pct>=80?'🎉':pct>=50?'💪':'😅';
-    document.getElementById('quiz-results-body').innerHTML=`<div style="font-size:48px;margin:8px 0;">${emoji}</div><h2>${qScore.correct}/${qScore.total} · ${pct}%</h2><div style="background:#f8f9fa;border-radius:10px;padding:14px;margin:12px 0;text-align:left;font-size:14px;line-height:2;">💪 Ещё учу: <b>${weakWords().length}</b><br>🔄 Готовы к повторению: <b>${strongWords().length}</b></div><button class="res-btn" style="background:#007bff;color:white;" onclick="continueQuiz()">▶ Продолжить</button>`;
+    document.getElementById('quiz-results-body').innerHTML=`<div style="font-size:52px;margin:8px 0;">${emoji}</div><h2 style="margin:4px 0;">${qScore.correct}/${qScore.total} · ${pct}%</h2><div class="sum-box">💪 Ещё учу: <b>${weakWords().length}</b><br>🔄 Готовы к повторению: <b>${strongWords().length}</b></div><button class="res-btn" onclick="continueQuiz()">▶ Продолжить</button>`;
 }
 function continueQuiz(){qScore={correct:0,total:0};document.getElementById('quiz-results').classList.add('hidden');document.getElementById('quiz-card').classList.remove('hidden');nextQ();}
 
@@ -658,8 +781,7 @@ function nextR(){
     if(!pool.length){document.getElementById('review-card').classList.add('hidden');document.getElementById('review-empty').classList.remove('hidden');return;}
     if(rScore.total>0&&rScore.total%20===0){showReviewSummary();return;}
     rCurrent=pickFrom(pool,rRecent); if(!rCurrent)return; rAnswerShown=false;
-    let lvl=Math.min(rCurrent.level||0,5);
-    document.getElementById('r-level').innerText=LEVEL_LABELS[lvl];document.getElementById('r-level').style.color=LEVEL_COLORS[lvl];
+    setLevelBadge('r-level', Math.min(rCurrent.level||0,5));
     let isRU=reviewMode==='flash-ru';
     document.getElementById('r-label').innerText=isRU?t('lbl-rev'):t('lbl-fwd');
     document.getElementById('r-word').innerText=isRU?rCurrent.ru:rCurrent.en;
@@ -679,7 +801,7 @@ function markR(knew){
 function showReviewSummary(){
     document.getElementById('review-card').classList.add('hidden');document.getElementById('review-results').classList.remove('hidden');
     let pct=Math.round(rScore.correct/rScore.total*100); let emoji=pct>=80?'🎉':pct>=50?'💪':'😅';
-    document.getElementById('review-results-body').innerHTML=`<div style="font-size:48px;margin:8px 0;">${emoji}</div><h2>${rScore.correct}/${rScore.total} · ${pct}%</h2><button class="res-btn" style="background:#007bff;color:white;" onclick="continueReview()">▶ Продолжить</button>`;
+    document.getElementById('review-results-body').innerHTML=`<div style="font-size:52px;margin:8px 0;">${emoji}</div><h2 style="margin:4px 0;">${rScore.correct}/${rScore.total} · ${pct}%</h2><button class="res-btn" onclick="continueReview()">▶ Продолжить</button>`;
 }
 function continueReview(){rScore={correct:0,total:0};document.getElementById('review-results').classList.add('hidden');document.getElementById('review-card').classList.remove('hidden');nextR();}
 
@@ -705,12 +827,11 @@ function saveNote(){
     if(!title||!text){alert("Заполни название и текст!");return;}
     if(editingNoteId){let n=myNotes.find(x=>x.id===editingNoteId);if(n){n.title=title;n.text=text;n.tag=tag;}}
     else{myNotes.unshift({id:Date.now(),title,text,tag,open:false});}
-    if(window._fbSaveNotes)window._fbSaveNotes();
+    window._fbSaveNotes();
     cancelNote(); renderNotes();
 }
-function deleteNote(id){if(!confirm("Удалить?"))return;myNotes=myNotes.filter(x=>x.id!==id);if(window._fbSaveNotes)window._fbSaveNotes();renderNotes();}
-function toggleNote(id){let n=myNotes.find(x=>x.id===id);if(n)n.open=!n.open;if(window._fbSaveNotes)window._fbSaveNotes();renderNotes();}
-function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function deleteNote(id){if(!confirm("Удалить?"))return;myNotes=myNotes.filter(x=>x.id!==id);window._fbSaveNotes();renderNotes();}
+function toggleNote(id){let n=myNotes.find(x=>x.id===id);if(n)n.open=!n.open;window._fbSaveNotes();renderNotes();}
 function parseNote(text){
     let lines=text.split('\n'),result=[],i=0;
     while(i<lines.length){
@@ -763,9 +884,32 @@ function insLine(p){let ta=document.getElementById('note-textarea');let s=ta.sel
 function insBlock(o,c){let ta=document.getElementById('note-textarea');let s=ta.selectionStart,e=ta.selectionEnd;let sel=ta.value.substring(s,e)||'Текст';let ins='\n'+o+sel+c+'\n';ta.value=ta.value.substring(0,s)+ins+ta.value.substring(e);ta.focus();}
 function insTable(){let ta=document.getElementById('note-textarea');let s=ta.selectionStart;let tpl='\n| Заголовок 1 | Заголовок 2 |\n| --- | --- |\n| Ячейка 1 | Ячейка 2 |\n';ta.value=ta.value.substring(0,s)+tpl+ta.value.substring(s);ta.focus();}
 
-// Применяем язык при старте
+// ============================================================
+// ПАНЕЛЬ ИСПАНСКИХ СИМВОЛОВ
+// ============================================================
+document.querySelectorAll('.accent-bar').forEach(bar => {
+    'áéíóúñü¿¡'.split('').forEach(ch => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.textContent = ch;
+        b.addEventListener('mousedown', e => e.preventDefault()); // не терять фокус поля
+        b.addEventListener('click', () => {
+            const inp = document.getElementById(bar.dataset.target);
+            const s = inp.selectionStart ?? inp.value.length, e2 = inp.selectionEnd ?? s;
+            inp.value = inp.value.slice(0, s) + ch + inp.value.slice(e2);
+            inp.focus(); inp.selectionStart = inp.selectionEnd = s + 1;
+        });
+        bar.appendChild(b);
+    });
+});
+
+// ============================================================
+// СТАРТ
+// ============================================================
+paintLangUI();
 applyTranslations();
-if (currentLang === 'jp') { document.body.classList.add('jp'); document.querySelector(".lang-btn[onclick=\"setLang('jp')\"]").classList.add('active'); document.querySelector(".lang-btn[onclick=\"setLang('en')\"]").classList.remove('active'); }
+render(); renderNotes();
+// Если Firebase-модуль уже успел загрузиться раньше этого места — грузим сразу
+if (window._fb) loadFromFirebase();
 </script>
 </body>
 </html>
