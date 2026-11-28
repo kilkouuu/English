@@ -196,6 +196,45 @@
         .note-actions { display: flex; gap: 2px; }
         .note-act-btn { background: none; border: none; cursor: pointer; font-size: 15px; padding: 2px 4px; opacity: .6; }
         .note-act-btn:hover { opacity: 1; }
+
+        /* ---------- Испанский: транскрипции и вкладка «Звуки» ---------- */
+        #nb5 { display: none; }
+        body.es #nb5 { display: block; }
+        body.es nav button { font-size: 10px; }
+        .tr-row { display: none; gap: 8px; align-items: flex-start; }
+        body.es .tr-row { display: flex; }
+        .tr-row input { flex: 1; }
+        .tr-auto { cursor: pointer; border: none; border-radius: 14px; width: 50px; height: 50px; font-size: 18px; background: var(--accent-soft); color: var(--accent); flex-shrink: 0; }
+        .tr-badge { color: var(--accent); font-size: 13px; font-weight: 700; white-space: nowrap; }
+        .item-actions { display: flex; gap: 6px; flex-shrink: 0; }
+        .mini-btn { color: var(--muted); background: var(--soft); border: none; width: 30px; height: 30px; border-radius: 10px; font-size: 13px; cursor: pointer; }
+        .mini-btn:hover { color: var(--accent); background: var(--accent-soft); }
+        .tr-line { font-size: 19px; color: var(--accent); font-weight: 700; margin: -8px 0 16px; }
+        .section-title { font-size: 13px; font-weight: 800; color: var(--accent); letter-spacing: .5px; text-transform: uppercase; margin: 22px 4px 8px; }
+        .tz-out { font-size: 26px; font-weight: 800; color: var(--accent); min-height: 40px; margin: 6px 0 10px; overflow-wrap: anywhere; }
+        details.rule { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); margin-bottom: 10px; overflow: hidden; }
+        details.rule summary { padding: 15px 16px; font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+        details.rule summary::-webkit-details-marker { display: none; }
+        details.rule summary::after { content: '▾'; color: var(--muted); transition: transform .2s; }
+        details.rule[open] summary::after { transform: rotate(180deg); }
+        .rule-body { padding: 4px 16px 16px; font-size: 14px; line-height: 1.7; border-top: 1px solid var(--line); }
+        .rule-body p { margin: 8px 0; }
+        .rule-body ul { margin: 6px 0; padding-left: 18px; }
+        .rule-body table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 13px; }
+        .rule-body th { background: var(--accent-soft); color: var(--accent); padding: 7px 8px; text-align: left; }
+        .rule-body td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+        .rule-body i { color: var(--accent); font-style: normal; font-weight: 700; }
+        .rule-body .good { background: var(--ok-soft); border-left: 3px solid var(--ok); padding: 8px 12px; border-radius: 0 10px 10px 0; margin: 8px 0; }
+        .rule-body .bad  { background: var(--warn-soft); border-left: 3px solid var(--warn); padding: 8px 12px; border-radius: 0 10px 10px 0; margin: 8px 0; }
+        .letter-card { display: flex; gap: 12px; background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 12px; margin-top: 8px; }
+        .letter-big { width: 62px; min-width: 62px; height: 62px; border-radius: 16px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; display: grid; place-items: center; font-size: 26px; font-weight: 800; }
+        .letter-name { font-size: 12px; color: var(--muted); font-weight: 700; }
+        .letter-name b { color: var(--accent); font-size: 14px; }
+        .letter-tag { font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 99px; background: var(--warn-soft); color: var(--warn); margin-left: 6px; }
+        .letter-say { font-size: 14px; line-height: 1.55; margin: 4px 0 8px; }
+        .ex-chip { display: inline-flex; align-items: center; gap: 5px; background: var(--soft); border-radius: 10px; padding: 6px 10px; font-size: 12.5px; margin: 0 6px 6px 0; cursor: pointer; border: none; color: var(--text); font-family: inherit; }
+        .ex-chip i { color: var(--accent); font-style: normal; font-weight: 700; }
+        .ex-chip span { color: var(--muted); }
     </style>
 </head>
 <body>
@@ -217,6 +256,7 @@
     <button id="nb2" onclick="tab('quiz')" data-t="nav-train">💪 Учу</button>
     <button id="nb3" onclick="tab('review')" data-t="nav-review">🔄 Знаю</button>
     <button id="nb4" onclick="tab('notes')" data-t="nav-notes">📝 Правила</button>
+    <button id="nb5" onclick="tab('sound')" data-t="nav-sound">🔤 Звуки</button>
 </nav>
 
 <!-- ========== СЛОВАРЬ ========== -->
@@ -225,6 +265,10 @@
         <input type="text" id="e" data-ph="ph-word1" placeholder="English..." autocapitalize="off" autocomplete="off">
         <div class="accent-bar" data-target="e"></div>
         <input type="text" id="r" data-ph="ph-word2" placeholder="Перевод (через / или ,)..." autocomplete="off">
+        <div class="tr-row">
+            <input type="text" id="tr" data-ph="ph-tr" placeholder="Транскрипция (авто)..." autocomplete="off">
+            <button type="button" class="tr-auto" onclick="autoTr()" title="Сделать транскрипцию автоматически">✨</button>
+        </div>
         <button class="btn-primary" onclick="addWord()" data-t="btn-save">Сохранить</button>
     </div>
     <input type="text" id="search" data-ph="ph-search" placeholder="🔍 Поиск..." oninput="render()" style="margin-top:14px;">
@@ -247,6 +291,7 @@
         <div id="q-level" class="lvl-badge"></div>
         <p id="q-label" class="q-label"></p>
         <div id="q-word" class="q-word"></div>
+        <div id="q-tr" class="tr-line hidden"></div>
         <div id="qmode-flash">
             <div id="q-answer" class="a-word hidden"></div>
             <button class="q-btn neutral" onclick="showAns('q')" data-t="btn-show">👁 Показать ответ</button>
@@ -279,6 +324,7 @@
         <div id="r-level" class="lvl-badge"></div>
         <p id="r-label" class="q-label"></p>
         <div id="r-word" class="q-word"></div>
+        <div id="r-tr" class="tr-line hidden"></div>
         <div id="r-answer" class="a-word hidden"></div>
         <button class="q-btn neutral" onclick="showAns('r')" data-t="btn-show">👁 Показать ответ</button>
         <div class="row">
@@ -335,6 +381,102 @@
     </div>
 </div>
 
+<!-- ========== ЗВУКИ (только испанский) ========== -->
+<div id="sound" class="hidden">
+    <div class="card">
+        <h3 style="margin:0 0 4px;">✨ Транскрибатор</h3>
+        <div class="q-label" style="margin-bottom:10px;">Введи испанское слово или фразу — получишь произношение русскими буквами</div>
+        <input type="text" id="tz-in" placeholder="Например: cervecería, año, guitarra..." autocapitalize="off" autocomplete="off">
+        <div class="accent-bar" data-target="tz-in"></div>
+        <div class="tz-out" id="tz-out">…</div>
+        <button class="q-btn neutral" style="margin-top:0;" onclick="speak(document.getElementById('tz-in').value)">🔊 Послушать</button>
+        <div class="q-label" style="margin:10px 0 0;">Транскрипция по латиноамериканскому произношению. Знак ´ над гласной = ударение.</div>
+    </div>
+
+    <div class="section-title">Правила чтения</div>
+
+    <details class="rule" open>
+        <summary>📖 Главное: читаем как пишем</summary>
+        <div class="rule-body">
+            <p>Испанский почти полностью фонетичен: <b>одна буква — один звук</b>. Если знаешь правила ниже, прочитаешь любое слово.</p>
+            <div class="bad">⚠️ Ловушки: <b>h</b> молчит, <b>v</b> читается как «б», <b>j</b> = «х», <b>ñ</b> = «нь», <b>u</b> молчит в <b>que, qui, gue, gui</b>.</div>
+            <div class="good">✅ <b>hola</b> <i data-w="hola"></i> · <b>vino</b> <i data-w="vino"></i> · <b>jamón</b> <i data-w="jamón"></i> · <b>año</b> <i data-w="año"></i> · <b>queso</b> <i data-w="queso"></i></div>
+        </div>
+    </details>
+
+    <details class="rule">
+        <summary>🅰️ Гласные: всегда чистые</summary>
+        <div class="rule-body">
+            <p><b>a, e, i, o, u</b> звучат всегда одинаково — «а, э, и, о, у».</p>
+            <p>В русском безударное «о» превращается в «а» (молоко → «малако»). В испанском <b>так делать нельзя</b>: <b>ahora</b> = <i data-w="ahora"></i>, а не «аара». Безударное «е» тоже не становится «и».</p>
+            <p>Сочетания гласных (<b>ie, ue, ia, io, ua, ai, ei...</b>) читаются в один слог, слабые <b>i, u</b> звучат коротко:</p>
+            <p><b>bien</b> <i data-w="bien"></i> · <b>nuevo</b> <i data-w="nuevo"></i> · <b>aire</b> <i data-w="aire"></i> · <b>cuatro</b> <i data-w="cuatro"></i></p>
+        </div>
+    </details>
+
+    <details class="rule">
+        <summary>💥 Ударение</summary>
+        <div class="rule-body">
+            <ul>
+                <li>Слово оканчивается на <b>гласную, n или s</b> → ударение на <b>предпоследний</b> слог: <b>ca-sa</b> <i data-w="casa"></i>, <b>ha-blan</b> <i data-w="hablan"></i></li>
+                <li>Оканчивается на <b>другую согласную</b> → на <b>последний</b> слог: <b>ciu-dad</b> <i data-w="ciudad"></i>, <b>ha-blar</b> <i data-w="hablar"></i></li>
+                <li>Если есть значок <b>´</b> — ударение именно там, правила выше не работают: <b>café</b> <i data-w="café"></i>, <b>canción</b> <i data-w="canción"></i>, <b>teléfono</b> <i data-w="teléfono"></i></li>
+            </ul>
+            <p>Значок ´ <b>не меняет звук</b> гласной, только показывает ударение (а иногда различает слова: <b>si</b> «если» / <b>sí</b> «да»).</p>
+        </div>
+    </details>
+
+    <details class="rule">
+        <summary>🔗 Буквосочетания</summary>
+        <div class="rule-body">
+            <table>
+                <tr><th>Пишется</th><th>Читается</th><th>Пример</th></tr>
+                <tr><td><b>ch</b></td><td>«ч»</td><td><b>chico</b> <i data-w="chico"></i></td></tr>
+                <tr><td><b>ll</b></td><td>«й» (в Аргентине «ж/ш»)</td><td><b>llave</b> <i data-w="llave"></i></td></tr>
+                <tr><td><b>rr</b></td><td>сильное раскатистое «рр»</td><td><b>perro</b> <i data-w="perro"></i></td></tr>
+                <tr><td><b>qu</b> + e/i</td><td>«к», <b>u молчит</b></td><td><b>queso</b> <i data-w="queso"></i></td></tr>
+                <tr><td><b>gu</b> + e/i</td><td>«г», <b>u молчит</b></td><td><b>guerra</b> <i data-w="guerra"></i></td></tr>
+                <tr><td><b>gü</b> + e/i</td><td>«гу» — точки заставляют u звучать</td><td><b>pingüino</b> <i data-w="pingüino"></i></td></tr>
+                <tr><td><b>ca, co, cu</b></td><td>«к»</td><td><b>casa</b> <i data-w="casa"></i></td></tr>
+                <tr><td><b>ce, ci</b></td><td>«с» (в Испании как th в think)</td><td><b>cena</b> <i data-w="cena"></i></td></tr>
+                <tr><td><b>ga, go, gu</b></td><td>«г»</td><td><b>gato</b> <i data-w="gato"></i></td></tr>
+                <tr><td><b>ge, gi</b></td><td>«х»</td><td><b>gente</b> <i data-w="gente"></i></td></tr>
+            </table>
+        </div>
+    </details>
+
+    <details class="rule">
+        <summary>🔇 Что не читается</summary>
+        <div class="rule-body">
+            <ul>
+                <li><b>h</b> — всегда немая: <b>hola</b> <i data-w="hola"></i>, <b>hotel</b> <i data-w="hotel"></i>, <b>huevo</b> <i data-w="huevo"></i></li>
+                <li><b>u</b> в <b>que, qui, gue, gui</b>: <b>quién</b> <i data-w="quién"></i>, <b>guitarra</b> <i data-w="guitarra"></i></li>
+            </ul>
+        </div>
+    </details>
+
+    <details class="rule">
+        <summary>🌎 Испания и Латинская Америка</summary>
+        <div class="rule-body">
+            <ul>
+                <li><b>c</b> перед e/i и <b>z</b>: в Латинской Америке — «с», в Испании — межзубный звук как английское <b>th</b> в <i>think</i>. Оба варианта правильные.</li>
+                <li><b>ll</b> и <b>y</b>: в большинстве стран «й», в Аргентине и Уругвае — «ж/ш».</li>
+                <li>Транскрипция в приложении — по латиноамериканскому варианту, он проще для русского уха.</li>
+            </ul>
+        </div>
+    </details>
+
+    <details class="rule">
+        <summary>❓ Знаки ¿ ¡</summary>
+        <div class="rule-body">
+            <p>Вопрос и восклицание в испанском отмечаются <b>с двух сторон</b>: <b>¿Cómo estás?</b> — «Как дела?», <b>¡Hola!</b> — «Привет!». Перевёрнутый знак ставится в начале предложения.</p>
+        </div>
+    </details>
+
+    <div class="section-title">Алфавит</div>
+    <div id="alphabet"></div>
+</div>
+
 <!-- Firebase SDK: только подключение, вся логика ниже -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
@@ -388,6 +530,8 @@ const LANGS = {
         'lbl-rev':    '🇷🇺 Translate to English:',
         'lbl-type-fwd': 'Type translation...',
         'lbl-type-rev': 'Type in English...',
+        'nav-sound':  '🔤 Sounds',
+        'ph-tr':      'Transcription...',
     },
     es: {
         'nav-dict':   '📖 Vocabulario',
@@ -414,6 +558,8 @@ const LANGS = {
         'lbl-rev':    '🇷🇺 Traduce al español:',
         'lbl-type-fwd': 'Escribe la traducción...',
         'lbl-type-rev': 'Escribe en español...',
+        'nav-sound':  '🔤 Sonidos',
+        'ph-tr':      'Transcripción (auto)...',
     }
 };
 
@@ -444,6 +590,7 @@ function setLang(lang) {
     window.currentLang = lang;
     localStorage.setItem('lang', lang);
     paintLangUI();
+    if (lang !== 'es' && !document.getElementById('sound').classList.contains('hidden')) tab('add');
     applyTranslations();
     myWords = []; myNotes = [];
     render(); renderNotes();
@@ -632,11 +779,18 @@ function addWord() {
     let ru = document.getElementById('r').value.trim();
     if (!en || !ru) return;
     if (myWords.find(w => w.en.toLowerCase() === en.toLowerCase())) { alert("Уже есть!"); return; }
-    myWords.push({ en, ru, level: 0 });
+    const word = { en, ru, level: 0 };
+    if (currentLang === 'es') {
+        const tr = document.getElementById('tr').value.trim().replace(/^\[|\]$/g, '');
+        if (tr) word.tr = tr;
+    }
+    myWords.push(word);
     window._fbSaveWords();
     render();
     document.getElementById('e').value = '';
     document.getElementById('r').value = '';
+    document.getElementById('tr').value = '';
+    trManual = false;
     document.getElementById('e').focus();
 }
 
@@ -657,9 +811,11 @@ function render() {
         if (letter !== currentLetter) { currentLetter = letter; html += `<div class="alpha-letter">${escHtml(letter)}</div>`; }
         let lvl = Math.min(w.level||0,5);
         let realIdx = myWords.indexOf(w);
+        const isEs = currentLang === 'es';
+        const trTxt = isEs ? (w.tr || esTranscribe(w.en)) : '';
         html += `<div class="word-item">
-            <span class="word-text"><span class="level-dot" style="background:${LEVEL_COLORS[lvl]};"></span><b>${escHtml(w.en)}</b> <span class="tr">— ${escHtml(w.ru)}</span></span>
-            <button class="del-btn" onclick="delWord(${realIdx})">✕</button>
+            <span class="word-text"><span class="level-dot" style="background:${LEVEL_COLORS[lvl]};"></span><b>${escHtml(w.en)}</b>${trTxt ? ` <span class="tr-badge">[${escHtml(trTxt)}]</span>` : ''} <span class="tr">— ${escHtml(w.ru)}</span></span>
+            <span class="item-actions">${isEs ? `<button class="mini-btn" data-say="${escHtml(w.en)}">🔊</button><button class="mini-btn" onclick="editTr(${realIdx})">✎</button>` : ''}<button class="del-btn" onclick="delWord(${realIdx})">✕</button></span>
         </div>`;
     });
     document.getElementById('list').innerHTML = html;
@@ -674,9 +830,9 @@ function clearAll() {
 // ВКЛАДКИ
 // ============================================================
 function tab(name) {
-    const names = ['add','quiz','review','notes'];
+    const names = ['add','quiz','review','notes','sound'];
     names.forEach(x => document.getElementById(x).className = x===name?'':'hidden');
-    ['nb1','nb2','nb3','nb4'].forEach((id,i) => document.getElementById(id).className = i===names.indexOf(name)?'active':'');
+    ['nb1','nb2','nb3','nb4','nb5'].forEach((id,i) => document.getElementById(id).className = i===names.indexOf(name)?'active':'');
     if(name==='quiz')   startQuiz();
     if(name==='review') startReview();
     if(name==='notes')  renderNotes();
@@ -711,6 +867,7 @@ function nextQ() {
     let isRU=quizMode==='flash-ru'||quizMode==='type-ru';
     document.getElementById('q-label').innerText=isRU?t('lbl-rev'):t('lbl-fwd');
     document.getElementById('q-word').innerText=isRU?qCurrent.ru:qCurrent.en;
+    setTrLine('q-tr', qCurrent.en, !isRU);
     let isFlash=quizMode==='flash-en'||quizMode==='flash-ru';
     document.getElementById('qmode-flash').classList.toggle('hidden',!isFlash);
     document.getElementById('qmode-type').classList.toggle('hidden',isFlash);
@@ -731,8 +888,8 @@ function updateQCount(){
     document.getElementById('score-fill').style.width=pct+'%';
 }
 function showAns(s){
-    if(s==='q'){document.getElementById('q-answer').classList.remove('hidden');qAnswerShown=true;}
-    else{document.getElementById('r-answer').classList.remove('hidden');rAnswerShown=true;}
+    if(s==='q'){document.getElementById('q-answer').classList.remove('hidden');qAnswerShown=true;if(qCurrent)setTrLine('q-tr',qCurrent.en,true);}
+    else{document.getElementById('r-answer').classList.remove('hidden');rAnswerShown=true;if(rCurrent)setTrLine('r-tr',rCurrent.en,true);}
 }
 function markQ(knew){
     if(!qAnswerShown){showAns('q');return;}
@@ -745,6 +902,7 @@ function checkQType(){
     let isRU=quizMode==='type-ru';
     let correct=isRU?qCurrent.en:qCurrent.ru;
     let ok=checkAnswer(inp,correct);
+    setTrLine('q-tr',qCurrent.en,true);
     qScore.total++;
     if(ok){qScore.correct++;document.getElementById('q-type-result').innerHTML='<span style="color:var(--ok)">✓ Верно!</span>';}
     else{document.getElementById('q-type-result').innerHTML=`<span style="color:var(--bad)">✗ ${escHtml(correct)}</span>`;}
@@ -785,6 +943,7 @@ function nextR(){
     let isRU=reviewMode==='flash-ru';
     document.getElementById('r-label').innerText=isRU?t('lbl-rev'):t('lbl-fwd');
     document.getElementById('r-word').innerText=isRU?rCurrent.ru:rCurrent.en;
+    setTrLine('r-tr', rCurrent.en, !isRU);
     document.getElementById('r-answer').innerText=isRU?rCurrent.en:rCurrent.ru;
     document.getElementById('r-answer').classList.add('hidden'); updateRCount();
 }
@@ -905,6 +1064,195 @@ document.querySelectorAll('.accent-bar').forEach(bar => {
 // ============================================================
 // СТАРТ
 // ============================================================
+// ============================================================
+// ИСПАНСКИЙ: ТРАНСКРИПЦИЯ (латиноамериканский вариант, русские буквы)
+// ============================================================
+const ES_EXC = {
+    'méxico': 'мэ\u0301хико', 'mexicano': 'мэхика\u0301но', 'mexicana': 'мэхика\u0301на', 'texas': 'тэ\u0301хас'
+};
+const ES_VOWEL = { a:'а', á:'а', e:'э', é:'э', i:'и', í:'и', o:'о', ó:'о', u:'у', ú:'у', ü:'у' };
+const ES_CONS  = { d:'д', f:'ф', k:'к', m:'м', n:'н', p:'п', s:'с', t:'т', w:'у' };
+
+function esTrWord(raw) {
+    const w = raw.toLowerCase().replace(/[^a-záéíóúüñ]/g, '');
+    if (!w) return '';
+    if (ES_EXC[w]) return ES_EXC[w];
+    if (w === 'y') return 'и';
+    const front = c => !!c && 'eiéí'.includes(c);
+    const toks = [];
+    for (let i = 0; i < w.length;) {
+        const c = w[i], n = w[i+1], p = w[i-1];
+        if (ES_VOWEL[c]) {
+            toks.push({ v:true, ru:ES_VOWEL[c], acc:'áéíóú'.includes(c), weak:'iuíúü'.includes(c) });
+            i++; continue;
+        }
+        let ru = '', adv = 1;
+        if (c==='c' && n==='h') { ru='ч'; adv=2; }
+        else if (c==='l' && n==='l') { ru='й'; adv=2; }
+        else if (c==='r' && n==='r') { ru='рр'; adv=2; }
+        else if (c==='q') { ru='к'; adv = (n==='u') ? 2 : 1; }
+        else if (c==='g') {
+            if (front(n)) ru='х';
+            else if (n==='u' && front(w[i+2])) { ru='г'; adv=2; }
+            else ru='г';
+        }
+        else if (c==='c') ru = front(n) ? 'с' : 'к';
+        else if (c==='z') ru='с';
+        else if (c==='h') ru='';
+        else if (c==='j') ru='х';
+        else if (c==='ñ') ru='нь';
+        else if (c==='v' || c==='b') ru='б';
+        else if (c==='x') ru = (i===0) ? 'с' : 'кс';
+        else if (c==='y') ru='й';
+        else if (c==='r') ru = (i===0 || 'nls'.includes(p)) ? 'рр' : 'р';
+        else if (c==='l') ru = (i===w.length-1) ? 'ль' : 'л';
+        else ru = ES_CONS[c] || '';
+        toks.push({ v:false, ru });
+        i += adv;
+    }
+    // слоги: группируем гласные (дифтонги = один слог)
+    const groups = [];
+    toks.forEach((t, k) => {
+        if (!t.v) return;
+        const prev = toks[k-1];
+        if (prev && prev.v) {
+            const g = groups[groups.length-1];
+            const holds = g.some(ix => !toks[ix].weak || toks[ix].acc);
+            const strongNew = !t.weak || t.acc;
+            if (holds && strongNew) groups.push([k]); else g.push(k);
+        } else groups.push([k]);
+    });
+    const nucleus = g => { const f = g.find(ix => !toks[ix].weak || toks[ix].acc); return f !== undefined ? f : g[g.length-1]; };
+    // ударение
+    let stressG = -1;
+    const accG = groups.findIndex(g => g.some(ix => toks[ix].acc));
+    if (accG >= 0) stressG = accG;
+    else if (groups.length > 1) {
+        stressG = 'aeiouns'.includes(w[w.length-1]) ? groups.length-2 : groups.length-1;
+    }
+    const nucSet = new Set(groups.map(nucleus));
+    const stressIdx = stressG >= 0 ? nucleus(groups[stressG]) : -1;
+    // сборка
+    let out = '', prevCons = false;
+    toks.forEach((t, idx) => {
+        if (!t.v) { out += t.ru; if (t.ru) prevCons = true; return; }
+        if (nucSet.has(idx)) { out += t.ru + (idx===stressIdx ? '\u0301' : ''); prevCons = false; return; }
+        const g = groups.find(gr => gr.includes(idx));
+        const before = idx < nucleus(g);
+        if (t.ru === 'и') out += (before && prevCons) ? 'ь' : 'й';
+        else out += 'у';
+        prevCons = false;
+    });
+    return out;
+}
+function esTranscribe(text) {
+    return String(text).trim().split(/\s+/).map(esTrWord).filter(Boolean).join(' ');
+}
+function trFor(en) {
+    const w = myWords.find(x => x.en === en);
+    return (w && w.tr) || esTranscribe(en);
+}
+function setTrLine(id, en, show) {
+    const el = document.getElementById(id);
+    if (currentLang === 'es' && show) { el.innerText = '[' + trFor(en) + ']'; el.classList.remove('hidden'); }
+    else el.classList.add('hidden');
+}
+
+// Поле транскрипции в форме добавления
+let trManual = false;
+function autoTr() {
+    trManual = false;
+    document.getElementById('tr').value = esTranscribe(document.getElementById('e').value);
+}
+function editTr(i) {
+    const w = myWords[i]; if (!w) return;
+    const auto = esTranscribe(w.en);
+    let v = prompt('Транскрипция для «' + w.en + '» (пусто = автоматически):', w.tr || auto);
+    if (v === null) return;
+    v = v.trim().replace(/^\[|\]$/g, '');
+    if (v && v !== auto) w.tr = v; else delete w.tr;
+    window._fbSaveWords();
+    render();
+}
+
+// Озвучка (встроенный синтезатор речи браузера)
+function speak(text) {
+    if (!text || !('speechSynthesis' in window)) return;
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'es-ES'; u.rate = 0.9;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+document.addEventListener('click', e => {
+    const b = e.target.closest('[data-say]');
+    if (b) speak(b.dataset.say);
+});
+
+// ============================================================
+// ИСПАНСКИЙ: АЛФАВИТ
+// ============================================================
+// u — буква, name — как она называется (по-испански), say — как читается в словах, ex — примеры
+const LETTERS = [
+    { u:'Aa', name:'a', say:'Всегда чистое «а», даже без ударения.', ex:[['casa','дом'],['mañana','завтра']] },
+    { u:'Bb', name:'be', say:'Как «б». Между гласными звучит мягче, губы почти не смыкаются. Звучит <b>точно так же, как v</b>.', ex:[['bueno','хороший'],['bebé','малыш']] },
+    { u:'Cc', name:'ce', tag:'зависит от гласной', say:'Перед <b>a, o, u</b> и согласными — «к». Перед <b>e, i</b> — «с» (в Испании как th в think).', ex:[['casa','дом'],['cena','ужин'],['ciudad','город']] },
+    { u:'Dd', name:'de', say:'Как «д», но зубное и мягче. Между гласными и в конце слова слабеет — почти как th в this.', ex:[['dos','два'],['nada','ничего'],['verdad','правда']] },
+    { u:'Ee', name:'e', say:'Всегда «э». Не превращается в «и» и не «глотается».', ex:[['mesa','стол'],['tres','три']] },
+    { u:'Ff', name:'efe', say:'Как «ф».', ex:[['familia','семья'],['feliz','счастливый']] },
+    { u:'Gg', name:'ge', tag:'зависит от гласной', say:'Перед <b>a, o, u</b> — «г». Перед <b>e, i</b> — «х». Чтобы получить «г» перед e/i, пишут <b>gu</b> (u молчит). Чтобы u звучала — <b>gü</b>.', ex:[['gato','кот'],['gente','люди'],['guitarra','гитара'],['pingüino','пингвин']] },
+    { u:'Hh', name:'hache', tag:'молчит', say:'<b>Не читается совсем!</b> Это немая буква: hola = «ола», ahora = «аора». Исключение — сочетание <b>ch</b>.', ex:[['hola','привет'],['hombre','мужчина'],['ahora','сейчас'],['huevo','яйцо']] },
+    { u:'Ii', name:'i', say:'Всегда «и». Перед другой гласной — короткое «й»/«ь» (bien, hielo).', ex:[['isla','остров'],['bien','хорошо'],['hielo','лёд']] },
+    { u:'Jj', name:'jota', say:'Всегда «х», довольно резкое (в Испании — гортанное).', ex:[['jamón','ветчина'],['ojo','глаз'],['viaje','поездка']] },
+    { u:'Kk', name:'ka', say:'Как «к». Редкая буква, только в заимствованных словах.', ex:[['kilo','килограмм'],['koala','коала']] },
+    { u:'Ll', name:'ele', say:'Как «л», язык упирается в зубы. В конце слова — «ль». Не путай с <b>ll</b> (ниже).', ex:[['luna','луна'],['hotel','отель'],['sol','солнце']] },
+    { u:'Mm', name:'eme', say:'Как «м».', ex:[['madre','мать'],['mucho','много']] },
+    { u:'Nn', name:'ene', say:'Как «н».', ex:[['nombre','имя'],['no','нет']] },
+    { u:'Ññ', name:'eñe', tag:'особая буква', say:'Мягкое <b>«нь»</b>, как в русском «конь», «баня». Это отдельная буква, не заменяй её на n — получится другое слово.', ex:[['año','год'],['español','испанский'],['niño','ребёнок'],['mañana','завтра']] },
+    { u:'Oo', name:'o', say:'Всегда чистое «о». В отличие от русского, <b>без ударения не превращается в «а»</b>: ahora = «аора», не «аара».', ex:[['todo','всё'],['hora','час']] },
+    { u:'Pp', name:'pe', say:'Как «п», но без придыхания.', ex:[['padre','отец'],['pan','хлеб']] },
+    { u:'Qq', name:'cu', tag:'только qu', say:'Встречается только в <b>qu</b> перед e/i. Читается «к», <b>u молчит</b>: queso = «кэсо».', ex:[['queso','сыр'],['quién','кто'],['pequeño','маленький']] },
+    { u:'Rr', name:'erre', tag:'два звука', say:'В начале слова и после n, l, s — раскатистое «рр». Между гласными — <b>один короткий удар</b> языка. Это разные звуки: pero (но) ≠ perro (собака).', ex:[['pero','но'],['perro','собака'],['rojo','красный']] },
+    { u:'Ss', name:'ese', say:'Всегда «с», <b>никогда не «з»</b>: casa = «каса», а не «каза».', ex:[['casa','дом'],['rosa','роза'],['mesa','стол']] },
+    { u:'Tt', name:'te', say:'Как «т», зубное, без придыхания.', ex:[['tres','три'],['tarde','вечер']] },
+    { u:'Uu', name:'u', say:'Всегда «у». Молчит в <b>que, qui, gue, gui</b>. Звучит в <b>güe, güi</b> и после других согласных.', ex:[['uno','один'],['luz','свет'],['agua','вода']] },
+    { u:'Vv', name:'uve', tag:'читается как Б', say:'<b>Читается как «б»!</b> V и B звучат одинаково: vaca = «бака», vino = «бино». Зубами к губе не прикасаемся.', ex:[['vaca','корова'],['vino','вино'],['nuevo','новый']] },
+    { u:'Ww', name:'uve doble', say:'Редкая, только в заимствованиях. Звучит по-разному, чаще «у».', ex:[['web','веб'],['kiwi','киви']] },
+    { u:'Xx', name:'equis', tag:'3 варианта', say:'Между гласными — «кс» (taxi). В начале слова — «с» (xilófono). В словах <b>México</b>, <b>mexicano</b> — «х».', ex:[['taxi','такси'],['examen','экзамен'],['xilófono','ксилофон'],['México','Мексика']] },
+    { u:'Yy', name:'ye', say:'Перед гласной — «й» (yo). Как отдельное слово <b>y</b> = «и». В конце слова после гласной — «й»: hoy.', ex:[['yo','я'],['hoy','сегодня'],['y','и']] },
+    { u:'Zz', name:'zeta', say:'Как «с» (в Латинской Америке) или как английское th в think (в Испании).', ex:[['zapato','ботинок'],['luz','свет']] },
+    { u:'Ch ch', name:'che', tag:'сочетание', say:'Всегда «ч». Раньше считалась отдельной буквой алфавита.', ex:[['chico','парень'],['noche','ночь'],['mucho','много']] },
+    { u:'Ll ll', name:'elle', tag:'сочетание', say:'Обычно «й» (в Аргентине «ж/ш»). Не «ль»!', ex:[['llave','ключ'],['calle','улица'],['lluvia','дождь']] },
+    { u:'Rr rr', name:'erre doble', tag:'сочетание', say:'Сильное раскатистое «рр» — язык вибрирует. Бывает только между гласными.', ex:[['perro','собака'],['carro','машина'],['tierra','земля']] },
+];
+
+function renderSound() {
+    document.getElementById('alphabet').innerHTML = LETTERS.map(L => `
+        <div class="letter-card">
+            <div class="letter-big">${escHtml(L.u)}</div>
+            <div style="min-width:0;flex:1;">
+                <div class="letter-name">Называется: <b>«${escHtml(esTranscribe(L.name))}»</b>${L.tag ? `<span class="letter-tag">${escHtml(L.tag)}</span>` : ''}</div>
+                <div class="letter-say">${L.say}</div>
+                <div>${L.ex.map(([w, ru]) => `<button class="ex-chip" data-say="${escHtml(w)}"><b>${escHtml(w)}</b> <i>[${escHtml(esTranscribe(w))}]</i> <span>${escHtml(ru)}</span> 🔊</button>`).join('')}</div>
+            </div>
+        </div>`).join('');
+    // транскрипции в примерах правил
+    document.querySelectorAll('[data-w]').forEach(el => { el.textContent = '[' + esTranscribe(el.dataset.w) + ']'; });
+}
+
+// ============================================================
+// СТАРТ
+// ============================================================
+// Транскрибатор и автозаполнение поля транскрипции
+document.getElementById('tz-in').addEventListener('input', e => {
+    const v = esTranscribe(e.target.value);
+    document.getElementById('tz-out').innerText = v ? '[' + v + ']' : '…';
+});
+document.getElementById('e').addEventListener('input', e => {
+    if (currentLang !== 'es' || trManual) return;
+    document.getElementById('tr').value = esTranscribe(e.target.value);
+});
+document.getElementById('tr').addEventListener('input', e => { trManual = e.target.value !== ''; });
+renderSound();
+
 paintLangUI();
 applyTranslations();
 render(); renderNotes();
